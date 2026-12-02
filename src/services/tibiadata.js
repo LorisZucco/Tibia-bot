@@ -3,6 +3,31 @@ const BASE_URL = "https://api.tibiadata.com/v5";
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function getCharacter(name, retries = 3) {
+  // Modo de teste: dados falsos, sem usar a API
+  if (process.env.USE_MOCK === "true") {
+    const deaths = [
+      {
+        time: "2026-12-02T10:00:00Z",
+        level: 102,
+        killers: [{ name: "a dragon lord" }],
+      },
+      {
+        time: "2026-12-01T12:00:00Z",
+        level: 101,
+        killers: [{ name: "a hydra" }, { name: "a demon" }],
+      },
+    ];
+
+    return {
+      name: name.charAt(0).toUpperCase() + name.slice(1).toLowerCase(),
+      level: 100,
+      vocation: "Elite Knight",
+      world: "Antica",
+      deaths,
+      lastDeath: deaths[0],
+    };
+  }
+
   const url = `${BASE_URL}/character/${encodeURIComponent(name)}`;
 
   for (let attempt = 1; attempt <= retries; attempt++) {
@@ -28,6 +53,7 @@ export async function getCharacter(name, retries = 3) {
         level: char.level,
         vocation: char.vocation,
         world: char.world,
+        deaths, // a mais recente vem primeiro
         lastDeath: deaths[0] ?? null,
       };
     } catch (error) {

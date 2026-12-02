@@ -30,8 +30,16 @@ function buildMessages(saved, current) {
     );
   }
 
-  const death = current.lastDeath;
-  if (death?.time && death.time !== saved.last_death_time) {
+  // Todas as mortes mais novas que a última salva
+  const savedDeathTime = saved.last_death_time
+    ? Date.parse(saved.last_death_time)
+    : 0;
+
+  const newDeaths = current.deaths
+    .filter((death) => Date.parse(death.time) > savedDeathTime)
+    .reverse(); // da mais antiga para a mais nova
+
+  for (const death of newDeaths) {
     const killers = (death.killers ?? []).map((k) => k.name).join(", ");
     const when = Math.floor(Date.parse(death.time) / 1000);
     messages.push(
@@ -58,9 +66,12 @@ async function checkAll(client) {
 
         const messages = buildMessages(saved, current);
 
-        // Atualiza o estado salvo (inclusive quando o nível cai por causa de morte)
-        const newDeathTime = current.lastDeath?.time ?? saved.last_death_time;
-        if (current.level !== saved.last_level || newDeathTime !== saved.last_death_time) {
+        // A morte mais recente da lista vira o novo "último estado salvo"
+        const newDeathTime = current.deaths[0]?.time ?? saved.last_death_time;
+        if (
+          current.level !== saved.last_level ||
+          newDeathTime !== saved.last_death_time
+        ) {
           updateCharacterState(saved.id, current.level, newDeathTime);
         }
 
