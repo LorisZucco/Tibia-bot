@@ -2,6 +2,8 @@ import "dotenv/config";
 import { Client, Events, GatewayIntentBits } from "discord.js";
 import * as ping from "./commands/ping.js";
 import * as addtowatchlist from "./commands/addtowatchlist.js";
+import * as removefromwatchlist from "./commands/removefromwatchlist.js";
+import * as watchlist from "./commands/watchlist.js";
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
@@ -9,6 +11,8 @@ const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 const commands = new Map();
 commands.set(ping.data.name, ping);
 commands.set(addtowatchlist.data.name, addtowatchlist);
+commands.set(removefromwatchlist.data.name, removefromwatchlist);
+commands.set(watchlist.data.name, watchlist);
 
 client.once(Events.ClientReady, (readyClient) => {
   console.log(`Bot online como ${readyClient.user.tag}`);
