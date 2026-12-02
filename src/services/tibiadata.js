@@ -1,4 +1,4 @@
-const BASE_URL = "https://api.tibiadata.com/v4";
+const BASE_URL = "https://api.tibiadata.com/v5";
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

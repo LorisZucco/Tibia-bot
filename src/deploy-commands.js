@@ -2,8 +2,15 @@ import "dotenv/config";
 import { REST, Routes } from "discord.js";
 import * as ping from "./commands/ping.js";
 import * as addtowatchlist from "./commands/addtowatchlist.js";
+import * as removefromwatchlist from "./commands/removefromwatchlist.js";
+import * as watchlist from "./commands/watchlist.js";
 
-const commands = [ping.data.toJSON(), addtowatchlist.data.toJSON()];
+const commands = [
+  ping.data.toJSON(),
+  addtowatchlist.data.toJSON(),
+  removefromwatchlist.data.toJSON(),
+  watchlist.data.toJSON(),
+];
 
 const rest = new REST().setToken(process.env.DISCORD_TOKEN);
 
